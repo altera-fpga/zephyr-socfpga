@@ -1,0 +1,7 @@
+/*
+ * Copyright (C) 2023 Intel Corporation
+ * Copyright (C) 2026 Altera Corporation
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include "intel_socfpga_agilex5_socdk.overlay"
