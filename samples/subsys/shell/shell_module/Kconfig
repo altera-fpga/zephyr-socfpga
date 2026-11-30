@@ -15,6 +15,15 @@ config SHELL_DYNAMIC_CMDS
 	bool "Shell dynamic commands example"
 	default y
 
+config SHELL_MODULE_WATCHDOG
+	bool "Watchdog shell support"
+	default y if DT_HAS_SNPS_DESIGNWARE_WATCHDOG_ENABLED
+	select WATCHDOG
+	select WDT_SHELL
+	help
+	  Enable the watchdog driver and WDT shell commands for boards
+	  that provide a DesignWare watchdog in DT (e.g. Agilex5).
+
 endmenu
 
 source "Kconfig.zephyr"

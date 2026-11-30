@@ -7,9 +7,22 @@
  * The overlay file should be used to enable any
  * dts nodes required by this shell application for this
  * board.
- *
- * Nothing here as of now.
  */
+
+&qspi {
+	status = "okay";
+};
+
+&sdmmc {
+	status = "okay";
+
+	mmc {
+		/*SD Disk Access */
+		compatible = "zephyr,sdmmc-disk";
+		disk-name = "SD";
+		status = "okay";
+	};
+};
 
 &timer0 {
 	status = "okay";
@@ -27,11 +40,47 @@
 	status = "okay";
 };
 
-&sip_smc {
-	zephyr,num-clients = <2>;
+&watchdog0 {
 	status = "okay";
 };
 
-&sdmmc {
+&dma0 {
+	status = "okay";
+};
+
+&dma1 {
+	status = "okay";
+};
+
+&sip_smc {
+	zephyr,num-clients = <5>;
+	status = "okay";
+};
+
+&gpio0 {
+	status = "okay";
+};
+
+&gpio1 {
+	status = "okay";
+};
+
+&i2c0 {
+	status = "okay";
+};
+
+&i2c1 {
+	status = "okay";
+};
+
+&i2c2 {
+	status = "okay";
+};
+
+&i2c3 {
+	status = "okay";
+};
+
+&i2c4 {
 	status = "okay";
 };
