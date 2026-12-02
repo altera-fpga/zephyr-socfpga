@@ -4,4 +4,101 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-#include "intel_socfpga_agilex5_socdk.overlay"
+/*
+ * The overlay file should be used to enable any
+ * dts nodes required by this shell application for this
+ * board.
+ *
+ * Mirrors the Agilex5 overlay. The only difference is Ethernet: the Agilex3
+ * board wires xgmac0/mdio0/phy0 (see intel_socfpga_agilex3_socdk.dts), whereas
+ * Agilex5 uses xgmac2/mdio2.
+ */
+
+&qspi {
+	status = "okay";
+};
+
+&sdmmc {
+	status = "okay";
+
+	mmc {
+		/*SD Disk Access */
+		compatible = "zephyr,sdmmc-disk";
+		disk-name = "SD";
+		status = "okay";
+	};
+};
+
+&timer0 {
+	status = "okay";
+};
+
+&timer1 {
+	status = "okay";
+};
+
+&timer2 {
+	status = "okay";
+};
+
+&timer3 {
+	status = "okay";
+};
+
+&watchdog0 {
+	status = "okay";
+};
+
+&dma0 {
+	status = "okay";
+};
+
+&dma1 {
+	status = "okay";
+};
+
+&sip_smc {
+	zephyr,num-clients = <5>;
+	status = "okay";
+};
+
+&gpio0 {
+	status = "okay";
+};
+
+&gpio1 {
+	status = "okay";
+};
+
+&i2c0 {
+	status = "okay";
+};
+
+&i2c1 {
+	status = "okay";
+};
+
+&i2c2 {
+	status = "okay";
+};
+
+&i2c3 {
+	status = "okay";
+};
+
+&i2c4 {
+	status = "okay";
+};
+
+&xgmac0 {
+	local-mac-address = [06 00 00 00 00 02];
+	status = "okay";
+};
+
+&mdio0 {
+	status = "okay";
+
+	phy0: phy@0 {
+		status = "okay";
+	};
+};
