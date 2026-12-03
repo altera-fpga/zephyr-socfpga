@@ -11,6 +11,8 @@
 #include <zephyr/drivers/flash.h>
 #include <zephyr/kernel.h>
 
+#include <stddef.h>
+
 /* Check if reset property is defined */
 #define CDNS_NAND_RESET_SUPPORT DT_ANY_INST_HAS_PROP_STATUS_OKAY(resets)
 
@@ -23,8 +25,6 @@
 #define DEV_CFG(_dev)  ((const struct flash_cadence_nand_config *)(_dev)->config)
 #define DEV_DATA(_dev) ((struct flash_cadence_nand_data *const)(_dev)->data)
 
-#define FLASH_WRITE_SIZE DT_PROP(DT_INST(0, DT_DRV_COMPAT), block_size)
-
 #ifdef CONFIG_BOARD_INTEL_SOCFPGA_AGILEX5_SOCDK
 #define DFI_CFG_OFFSET 0xFC
 /* To check the DFI register setting for NAND in the System Manager */
@@ -33,11 +33,32 @@
 
 LOG_MODULE_REGISTER(flash_cdns_nand, CONFIG_FLASH_LOG_LEVEL);
 
+/*
+ * Mutable layout-compatible mirror of struct flash_parameters. The public
+ * type makes write_block_size const, so runtime updates must not write that
+ * object directly (Coverity WRITE_CONST_FIELD).
+ */
+struct flash_cdns_parameters {
+	size_t write_block_size;
+	struct {
+		bool no_explicit_erase: 1;
+		bool erase_value_readback_unsupported: 1;
+	} caps;
+	uint8_t erase_value;
+};
+
+BUILD_ASSERT(sizeof(struct flash_cdns_parameters) == sizeof(struct flash_parameters));
+BUILD_ASSERT(offsetof(struct flash_cdns_parameters, write_block_size) ==
+	     offsetof(struct flash_parameters, write_block_size));
+BUILD_ASSERT(offsetof(struct flash_cdns_parameters, erase_value) ==
+	     offsetof(struct flash_parameters, erase_value));
+
 struct flash_cadence_nand_data {
 	DEVICE_MMIO_NAMED_RAM(nand_reg);
 	DEVICE_MMIO_NAMED_RAM(sdma);
 	/* device info structure */
 	struct cadence_nand_params params;
+	struct flash_cdns_parameters flash_params;
 	/* Mutex to prevent multiple processes from accessing the same driver api */
 	struct k_mutex nand_mutex;
 #if CONFIG_CDNS_NAND_INTERRUPT_SUPPORT
@@ -60,9 +81,6 @@ struct flash_cadence_nand_config {
 #endif
 };
 
-static const struct flash_parameters flash_cdns_parameters = {.write_block_size = FLASH_WRITE_SIZE,
-							      .erase_value = 0xFF};
-
 #if CONFIG_FLASH_PAGE_LAYOUT
 
 struct flash_pages_layout flash_cdns_pages_layout;
@@ -73,8 +91,9 @@ void flash_cdns_page_layout(const struct device *nand_dev, const struct flash_pa
 	struct flash_cadence_nand_data *const nand_data = DEV_DATA(nand_dev);
 	struct cadence_nand_params *nand_param = &nand_data->params;
 
-	flash_cdns_pages_layout.pages_count = nand_param->page_count;
-	flash_cdns_pages_layout.pages_size = nand_param->page_size;
+	/* Flash API "pages" are erase units, i.e. NAND blocks */
+	flash_cdns_pages_layout.pages_count = nand_param->nblocks_per_lun * nand_param->nluns;
+	flash_cdns_pages_layout.pages_size = nand_param->block_size;
 	*layout = &flash_cdns_pages_layout;
 	*layout_size = 1;
 }
@@ -139,9 +158,9 @@ static int flash_cdns_nand_read(const struct device *nand_dev, off_t offset, voi
 
 static const struct flash_parameters *flash_cdns_get_parameters(const struct device *nand_dev)
 {
-	ARG_UNUSED(nand_dev);
+	struct flash_cadence_nand_data *const nand_data = DEV_DATA(nand_dev);
 
-	return &flash_cdns_parameters;
+	return (const struct flash_parameters *)&nand_data->flash_params;
 }
 static DEVICE_API(flash, flash_cdns_nand_api) = {
 	.erase = flash_cdns_nand_erase,
@@ -236,6 +255,22 @@ static int flash_cdns_nand_init(const struct device *nand_dev)
 		LOG_ERR("NAND initialization Failed");
 		return ret;
 	}
+	nand_param->page_count =
+		(nand_param->npages_per_block * nand_param->nblocks_per_lun * nand_param->nluns);
+
+	/* Page size as write size, filled after geometry probe. */
+	nand_data->flash_params.write_block_size = nand_param->page_size;
+	nand_data->flash_params.erase_value = 0xFF;
+
+	LOG_INF("page_size %u spare_size %u page_count %lu"
+			" npages_per_block %u nblocks_per_lun %u nluns %u\n",
+			nand_param->page_size,
+			nand_param->spare_size,
+			nand_param->page_count,
+			nand_param->npages_per_block,
+			nand_param->nblocks_per_lun,
+			nand_param->nluns);
+
 	return 0;
 }
 
@@ -249,6 +284,10 @@ static int flash_cdns_nand_init(const struct device *nand_dev)
 	struct flash_cadence_nand_data flash_cadence_nand_data_##inst = {                          \
 		.params = {                                                                        \
 			.datarate_mode = DT_INST_PROP(inst, data_rate_mode),                       \
+			.nf_clk_rate = DT_INST_PROP_OR(inst, clock_frequency,                      \
+						       CNF_DEFAULT_NF_CLK_RATE_HZ),                \
+			.board_delay_ps = DT_INST_PROP_OR(inst, cdns_board_delay_ps,               \
+							  CNF_DEFAULT_BOARD_DELAY_PS),             \
 		}};                                                                                \
 	const struct flash_cadence_nand_config flash_cadence_nand_config_##inst = {                \
 		DEVICE_MMIO_NAMED_ROM_INIT_BY_NAME(nand_reg, DT_DRV_INST(inst)),                   \
