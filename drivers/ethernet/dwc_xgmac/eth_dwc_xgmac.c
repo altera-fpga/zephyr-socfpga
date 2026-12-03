@@ -15,6 +15,14 @@
 #define LOG_LEVEL       CONFIG_ETHERNET_LOG_LEVEL
 LOG_MODULE_REGISTER(LOG_MODULE_NAME, LOG_LEVEL);
 
+/*
+ * TX/RX DMA descriptor rings are declared with __nocache. Without
+ * CONFIG_NOCACHE_MEMORY that attribute is a no-op and descriptors can sit
+ * in cached memory, which breaks DMA on platforms with a D-cache.
+ */
+BUILD_ASSERT(IS_ENABLED(CONFIG_NOCACHE_MEMORY),
+	     "DWC XGMAC requires CONFIG_NOCACHE_MEMORY for DMA descriptors");
+
 #define ETH_XGMAC_CHECK_RESET(inst) DT_NODE_HAS_PROP(DT_DRV_INST(inst), resets)
 
 #ifdef CONFIG_NET_STATISTICS_ETHERNET

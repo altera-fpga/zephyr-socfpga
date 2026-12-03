@@ -79,7 +79,7 @@
 	};
 };
 
-&xgmac0 {
+&xgmac2 {
 	full-duplex-mode-en;
 	num-dma-ch = <1>;
 	num-tx-queues = <1>;
@@ -94,11 +94,17 @@
 	zephyr,random-mac-address;
 };
 
-&mdio0 {
+&mdio2 {
 	csr-clock-indx = <4>;
 
 	phy0: phy@0 {
-		compatible = "ethernet-phy";
+		compatible = "microchip,ksz9031";
 		reg = <0>;
+		txen-skew-ps = <60>;            // -360ps
+		rxdv-skew-ps = <0>;             // -420ps
+		txc-skew-ps = <60>;             // -840
+		rxc-skew-ps = <0>;              // -900ps
+		txd-skew-ps = <60 60 60 60>;    // -360ps
+		rxd-skew-ps = <0 0 0 0>;        // -420ps
 	};
 };

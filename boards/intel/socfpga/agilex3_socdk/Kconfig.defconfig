@@ -24,4 +24,7 @@ configdefault NET_MGMT_EVENT_STACK_SIZE
 configdefault NET_SOCKETS_SERVICE_STACK_SIZE
 	default 3072
 
+configdefault MDIO_INIT_PRIORITY
+	default 50
+
 endif # NET_L2_ETHERNET
