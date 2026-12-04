@@ -1,0 +1,50 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 Altera Corporation
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
+ * NAND board for the HPS: an 8-bit raw NAND on the HPS I/O pins of the SD
+ * card.
+ */
+
+/ {
+	chosen {
+		/* MCUboot image slots, not memory mapped */
+		zephyr,flash = &nand;
+		zephyr,flash-controller = &nand;
+		zephyr,uart-mcumgr = &uart0;
+	};
+};
+
+&nand {
+	status = "okay";
+
+	partitions {
+		compatible = "fixed-partitions";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		/* TF-A FIP */
+		boot_partition: partition@200000 {
+			reg = <0x00200000 DT_SIZE_M(8)>;
+			label = "nand-fip";
+		};
+
+		/* MCUboot image slots */
+		slot0_partition: partition@b00000 {
+			reg = <0x00b00000 DT_SIZE_M(8)>;
+			label = "image-0";
+		};
+
+		slot1_partition: partition@1300000 {
+			reg = <0x01300000 DT_SIZE_M(8)>;
+			label = "image-1";
+		};
+
+		storage_partition: partition@1b00000 {
+			reg = <0x01b00000 0xfe500000>;
+			label = "storage";
+		};
+	};
+};

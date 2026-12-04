@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Altera Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+shield:
+  name: altera_agilex5_nand
+  full_name: Agilex 5 FPGA E-Series 065B Premium Development Kit HPS NAND Board
+  vendor: altr
+  supported_features:
+    - flash
+    - mtd

@@ -330,7 +330,8 @@ manifest:
       groups:
         - crypto
     - name: mcuboot
-      revision: 725d63c9d5bc1bb572d802e7a768daf504186daf
+      url: https://github.com/waleedALTR/mcuboot
+      revision: e769608a2abb4bd1aee7b3265c1e41b34b29d408
       path: bootloader/mcuboot
       groups:
         - bootloader

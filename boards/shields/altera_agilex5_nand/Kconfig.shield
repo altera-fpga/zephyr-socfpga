@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Altera Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+config SHIELD_ALTERA_AGILEX5_NAND
+	def_bool $(shields_list_contains,altera_agilex5_nand)

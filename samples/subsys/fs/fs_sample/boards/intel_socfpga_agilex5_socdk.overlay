@@ -6,4 +6,10 @@
 
 &sdmmc {
 	status = "okay";
+
+	mmc {
+		compatible = "zephyr,sdmmc-disk";
+		disk-name = "SD";
+		status = "okay";
+	};
 };

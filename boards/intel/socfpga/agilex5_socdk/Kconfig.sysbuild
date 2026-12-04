@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Altera Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+# The mcuboot variant links the application to the RAM MCUboot loads it to
+choice BOOTLOADER
+	default BOOTLOADER_MCUBOOT if BOARD_INTEL_SOCFPGA_AGILEX5_SOCDK_AGILEX5_MCUBOOT
+endchoice
+
+# The image slots are not memory mapped, MCUboot copies the image to RAM
+choice MCUBOOT_MODE
+	default MCUBOOT_MODE_RAM_LOAD
+endchoice

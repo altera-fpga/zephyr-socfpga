@@ -1,0 +1,26 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 Altera Corporation
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include "intel_socfpga_agilex5_socdk.dts"
+
+/*
+ * MCUboot runs from mem0, where BL31 enters BL33, and copies the application
+ * to the image RAM in RAM-load mode
+ */
+/ {
+	chosen {
+		zephyr,sram = &image_ram;
+		mcuboot,image-ram = &image_ram;
+	};
+
+	image_ram: memory@80200000 {
+		reg = <0x80200000 DT_SIZE_M(7)>;
+		device_type = "memory";
+	};
+};
+
+&mem0 {
+	reg = <0x80100000 DT_SIZE_M(1)>;
+};

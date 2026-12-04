@@ -51,25 +51,17 @@
 	status = "okay";
 };
 
+&uart0 {
+	current-speed = <115200>;
+	status = "okay";
+};
+
 &sdmmc {
 	bus-width = <4>;
 	vqmmc-supply = <&sd_vqmmc>;
 	cdns,phy-cfg-sd-ds = <0x00780000 0x81a40040 0x00a000fe 0x28000001 0x00800004>;
 	cdns,phy-cfg-sd-hs = <0x00780001 0x81a40040 0x00000000 0x10000001 0x00800004>;
 	cdns,ctrl-cfg-sd-hs = <0x0001800c 0x00030000 0x00000101 0x000a0001>;
-	status = "okay";
-
-	mmc {
-		/*SD Disk Access */
-		compatible = "zephyr,sdmmc-disk";
-		disk-name = "SD";
-		status = "okay";
-	};
-};
-
-&uart0 {
-	current-speed = <115200>;
-	status = "okay";
 };
 
 &xgmac2 {
