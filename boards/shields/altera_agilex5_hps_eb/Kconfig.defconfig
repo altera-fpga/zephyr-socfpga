@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Altera Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+if SHIELD_ALTERA_AGILEX5_HPS_EB
+
+if FILE_SYSTEM
+
+config SDHC
+	default y
+
+config FAT_FILESYSTEM_ELM
+	default y
+
+endif # FILE_SYSTEM
+
+endif # SHIELD_ALTERA_AGILEX5_HPS_EB

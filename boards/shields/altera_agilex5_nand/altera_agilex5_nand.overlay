@@ -48,3 +48,19 @@
 		};
 	};
 };
+
+&xgmac0 {
+	phy-handle = <&phy0>;
+	status = "okay";
+};
+
+&mdio0 {
+	csr-clock-indx = <4>;
+	status = "okay";
+
+	phy0: phy@0 {
+		compatible = "marvell,88e151x";
+		reg = <0>;
+		phy-connection-type = "rgmii";
+	};
+};

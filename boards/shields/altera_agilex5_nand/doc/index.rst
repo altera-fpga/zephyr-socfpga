@@ -9,7 +9,7 @@ Overview
 The HPS NAND Board (HPS-NB) is an optional board for the Agilex 5 FPGA E-Series 065B Premium
 Development Kit (DK-A5E065BB32AEA), supported in Zephyr as
 :zephyr:board:`intel_socfpga_agilex5_socdk`. It plugs into the HPS expansion connector in place
-of the HPS expansion board and its SD card slot, and connects a 4 GiB raw NAND flash with an
+of the HPS expansion board (:ref:`altera_agilex5_hps_eb`) and its SD card slot, and connects a 4 GiB raw NAND flash with an
 8-bit bus to the Cadence NAND controller of the Agilex 5 HPS.
 
 The shield:
@@ -18,7 +18,9 @@ The shield:
   stays disabled, as on the board,
 - splits the NAND into a TF-A FIP partition (``boot_partition``), two MCUboot image slots
   (``slot0_partition`` and ``slot1_partition``) and a ``storage_partition``, and selects the
-  NAND as ``zephyr,flash`` and ``uart0`` as ``zephyr,uart-mcumgr`` for MCUboot.
+  NAND as ``zephyr,flash`` and ``uart0`` as ``zephyr,uart-mcumgr`` for MCUboot,
+- enables the ``xgmac0`` Ethernet MAC and its ``mdio0`` bus, and connects the MAC to the RGMII
+  PHY (``phy0``) at address 0.
 
 NAND layout
 ***********

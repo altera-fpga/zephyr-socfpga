@@ -22,7 +22,6 @@
 
 	aliases {
 		led0 = &led0;
-		sdhc0 = &sdmmc;
 	};
 
 	leds {
@@ -31,15 +30,6 @@
 		led0: led0 {
 			gpios = <&gpio0 11 GPIO_ACTIVE_HIGH>;
 		};
-	};
-
-	sd_vqmmc: regulator-sd-vqmmc {
-		compatible = "regulator-gpio";
-		regulator-name = "sd-bus-io";
-		regulator-min-microvolt = <1800000>;
-		regulator-max-microvolt = <3300000>;
-		gpios = <&gpio1 3 GPIO_ACTIVE_HIGH>;
-		states = <3300000 0>, <1800000 1>;
 	};
 };
 
@@ -56,12 +46,18 @@
 	status = "okay";
 };
 
-&sdmmc {
-	bus-width = <4>;
-	vqmmc-supply = <&sd_vqmmc>;
-	cdns,phy-cfg-sd-ds = <0x00780000 0x81a40040 0x00a000fe 0x28000001 0x00800004>;
-	cdns,phy-cfg-sd-hs = <0x00780001 0x81a40040 0x00000000 0x10000001 0x00800004>;
-	cdns,ctrl-cfg-sd-hs = <0x0001800c 0x00030000 0x00000101 0x000a0001>;
+&xgmac0 {
+	full-duplex-mode-en;
+	num-dma-ch = <1>;
+	num-tx-queues = <1>;
+	num-rx-queues = <1>;
+	num-tc = <1>;
+	dma-ch-rdrl = <128>;
+	dma-ch-tdrl = <128>;
+	max-speed = <1000>;
+	max-frame-size = <9018>;
+	jumbo-pkt-en;
+	zephyr,random-mac-address;
 };
 
 &xgmac2 {
@@ -75,18 +71,7 @@
 	max-speed = <1000>;
 	max-frame-size = <9018>;
 	jumbo-pkt-en;
-	phy-handle = <&phy0>;
 	zephyr,random-mac-address;
-};
-
-&mdio2 {
-	csr-clock-indx = <4>;
-
-	phy0: phy@0 {
-		compatible = "marvell,88e151x";
-		reg = <0>;
-		phy-connection-type = "rgmii";
-	};
 };
 
 &qspi {

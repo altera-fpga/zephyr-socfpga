@@ -12,6 +12,8 @@ tests:
     extra_configs:
       - arch:posix:CONFIG_UART_NATIVE_PTY_0_ON_STDINOUT=y
       - platform:iotdk/arc_iot:CONFIG_ARC_IOT_CUSTOM_CPU_IDLE=y
+    extra_args:
+      - platform:intel_socfpga_agilex5_socdk:SHIELD=altera_agilex5_hps_eb
   sample.shell.shell_module.usb:
     depends_on: usbd
     tags:
@@ -28,7 +30,9 @@ tests:
     filter: CONFIG_SERIAL and dt_chosen_enabled("zephyr,shell-uart")
     tags: shell
     harness: keyboard
-    extra_args: CONF_FILE="prj_minimal.conf"
+    extra_args:
+      - CONF_FILE="prj_minimal.conf"
+      - platform:intel_socfpga_agilex5_socdk:SHIELD=altera_agilex5_hps_eb
     integration_platforms:
       - native_sim
   sample.shell.shell_module.getopt:
@@ -39,7 +43,9 @@ tests:
     tags: shell
     harness: keyboard
     min_ram: 40
-    extra_args: CONF_FILE="prj_getopt.conf"
+    extra_args:
+      - CONF_FILE="prj_getopt.conf"
+      - platform:intel_socfpga_agilex5_socdk:SHIELD=altera_agilex5_hps_eb
   sample.shell.shell_module.minimal_rtt:
     filter: CONFIG_HAS_SEGGER_RTT
     tags: shell
@@ -67,7 +73,9 @@ tests:
     tags: shell
     harness: keyboard
     min_ram: 40
-    extra_args: CONF_FILE="prj_login.conf"
+    extra_args:
+      - CONF_FILE="prj_login.conf"
+      - platform:intel_socfpga_agilex5_socdk:SHIELD=altera_agilex5_hps_eb
     integration_platforms:
       - native_sim
   sample.shell.shell_module.robot:

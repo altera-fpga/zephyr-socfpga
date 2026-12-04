@@ -8,3 +8,4 @@ shield:
   supported_features:
     - flash
     - mtd
+    - netif:eth
