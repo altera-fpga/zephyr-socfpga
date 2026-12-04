@@ -42,8 +42,9 @@
 			label = "image-1";
 		};
 
-		storage_partition: partition@1b00000 {
-			reg = <0x01b00000 0xfe500000>;
+		/* Bring-up FAT/Dhara region (after FIP + MCUboot slots) */
+		nand_storage_partition: storage_partition: partition@1b00000 {
+			reg = <0x01b00000 DT_SIZE_M(32)>;
 			label = "storage";
 		};
 	};
@@ -62,5 +63,14 @@
 		compatible = "marvell,88e151x";
 		reg = <0>;
 		phy-connection-type = "rgmii";
+	};
+};
+
+/ {
+	ftl {
+		compatible = "zephyr,ftl-dhara";
+		partition = <&nand_storage_partition>;
+		disk-name = "NAND";
+		buffer-size = <8192>;
 	};
 };
