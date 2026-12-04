@@ -937,7 +937,7 @@ static void eth_dwc_xgmac_isr(const struct device *dev)
 			}
 		}
 
-		LOG_ERR("%s ignoring xgmac interrupt: device not started,link is down or network "
+		LOG_WRN("%s ignoring xgmac interrupt: device not started,link is down or network "
 			"interface is not up",
 			dev->name);
 
